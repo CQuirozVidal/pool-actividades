@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/PoolActividades.Api/PoolActividades.Api.csproj" Id="40c5183c-6fa1-456f-b1ee-8eb9209e7f70" />
+  <Project Path="src/PoolActividades.Application/PoolActividades.Application.csproj" Id="da7bc445-fa58-46f7-952b-bb8695abadbf" />
+  <Project Path="src/PoolActividades.Domain/PoolActividades.Domain.csproj" Id="1a55d772-bc9a-4ab7-9442-bfb69db4cba9" />
+  <Project Path="src/PoolActividades.Infrastructure/PoolActividades.Infrastructure.csproj" Id="3d270b59-6c0d-42b2-8764-097384b52b0b" />
+  <Project Path="src/PoolActividades.Web/PoolActividades.Web.csproj" Id="6b69ffee-42c8-4b04-9bc7-b7a420ceda38" />
+  <Project Path="tests/PoolActividades.Tests/PoolActividades.Tests.csproj" Id="d6e2adbe-3940-4215-a45c-22c79e0c4158" />
+</Solution>

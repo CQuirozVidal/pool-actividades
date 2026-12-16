@@ -1,0 +1,6 @@
+@PoolActividades.Api_HostAddress = http://localhost:5190
+
+GET {{PoolActividades.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
