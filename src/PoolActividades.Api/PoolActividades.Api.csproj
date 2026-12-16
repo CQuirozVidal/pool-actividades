@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PoolActividades.Application\PoolActividades.Application.csproj" />
+    <ProjectReference Include="..\PoolActividades.Infrastructure\PoolActividades.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

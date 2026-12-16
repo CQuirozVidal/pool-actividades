@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PoolActividades.Application\PoolActividades.Application.csproj" />
+  </ItemGroup>
+
 </Project>
