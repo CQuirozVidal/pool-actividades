@@ -2,7 +2,8 @@
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Enviada : Funcionario postula
+    [*] --> Borrador : Funcionario crea el borrador
+    Borrador --> Enviada : Funcionario envía
     Enviada --> EnRevision : Revisor la toma
     EnRevision --> Observada : Revisor observa
     EnRevision --> Aceptada : Revisor acepta
@@ -20,6 +21,6 @@ stateDiagram-v2
 
 ## Reglas
 - Toda transición queda registrada en `HistorialEstado` (quién, cuándo, desde, hacia, motivo).
-- Solo en `Enviada` se puede editar, y una sola vez (RN-01).
+- Solo en `Borrador` se puede editar, todas las veces que se quiera. Al enviar ya no se edita (RN-01).
 - `Corregida` no puede volver a `Observada`: es la última oportunidad (RN-04).
 - `Aceptada` y `Rechazada` son estados finales.
