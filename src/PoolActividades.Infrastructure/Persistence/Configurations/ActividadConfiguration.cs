@@ -11,7 +11,7 @@ public class ActividadConfiguration : IEntityTypeConfiguration<Actividad>
         builder.ToTable("Actividad", t =>
         {
             t.HasCheckConstraint("CK_Actividad_Cupos", "[Cupos] > 0");
-            t.HasCheckConstraint("CK_Actividad_Fechas", "[FechaTermino] > [FechaInicio]");
+            t.HasCheckConstraint("CK_Actividad_Fechas", "[FechaTermino] >= [FechaInicio]");
         });
 
         builder.HasKey(a => a.Id);
