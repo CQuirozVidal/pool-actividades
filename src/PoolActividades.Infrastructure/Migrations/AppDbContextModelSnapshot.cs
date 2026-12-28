@@ -57,6 +57,53 @@ namespace PoolActividades.Infrastructure.Migrations
 
                             t.HasCheckConstraint("CK_Actividad_Fechas", "[FechaTermino] >= [FechaInicio]");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Cupos = 12,
+                            FechaInicio = new DateOnly(2027, 1, 18),
+                            FechaTermino = new DateOnly(2027, 2, 12),
+                            Nombre = "Taller de lectura",
+                            PoolId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Cupos = 15,
+                            FechaInicio = new DateOnly(2027, 1, 19),
+                            FechaTermino = new DateOnly(2027, 2, 11),
+                            Nombre = "Cocina saludable",
+                            PoolId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Cupos = 10,
+                            FechaInicio = new DateOnly(2027, 1, 18),
+                            FechaTermino = new DateOnly(2027, 2, 5),
+                            Nombre = "Pausas activas y yoga",
+                            PoolId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Cupos = 14,
+                            FechaInicio = new DateOnly(2027, 1, 25),
+                            FechaTermino = new DateOnly(2027, 2, 8),
+                            Nombre = "Primeros auxilios básicos",
+                            PoolId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Cupos = 10,
+                            FechaInicio = new DateOnly(2027, 1, 20),
+                            FechaTermino = new DateOnly(2027, 2, 17),
+                            Nombre = "Inglés para atención de público",
+                            PoolId = 1
+                        });
                 });
 
             modelBuilder.Entity("PoolActividades.Domain.Entities.ActividadRequisito", b =>
@@ -72,6 +119,23 @@ namespace PoolActividades.Infrastructure.Migrations
                     b.HasIndex("RequisitoId");
 
                     b.ToTable("ActividadRequisito", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            ActividadId = 1,
+                            RequisitoId = 1
+                        },
+                        new
+                        {
+                            ActividadId = 2,
+                            RequisitoId = 1
+                        },
+                        new
+                        {
+                            ActividadId = 2,
+                            RequisitoId = 2
+                        });
                 });
 
             modelBuilder.Entity("PoolActividades.Domain.Entities.EvaluacionRequisito", b =>
@@ -154,6 +218,63 @@ namespace PoolActividades.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("CK_Funcionario_Ingreso", "[FechaIngreso] >= [FechaNacimiento]");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Correo = "ana.soto@ejemplo.cl",
+                            Estamento = "Profesional",
+                            FechaIngreso = new DateOnly(2019, 3, 1),
+                            FechaNacimiento = new DateOnly(1988, 3, 14),
+                            Nombre = "Ana Soto",
+                            UnidadId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Correo = "luis.rojas@ejemplo.cl",
+                            Estamento = "Tecnico",
+                            FechaIngreso = new DateOnly(2022, 8, 16),
+                            FechaNacimiento = new DateOnly(1992, 7, 2),
+                            Nombre = "Luis Rojas",
+                            UnidadId = 3
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activo = true,
+                            Correo = "marta.perez@ejemplo.cl",
+                            Estamento = "Administrativo",
+                            FechaIngreso = new DateOnly(2015, 1, 5),
+                            FechaNacimiento = new DateOnly(1985, 11, 23),
+                            Nombre = "Marta Pérez",
+                            UnidadId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activo = true,
+                            Correo = "diego.fuentes@ejemplo.cl",
+                            Estamento = "Auxiliar",
+                            FechaIngreso = new DateOnly(2026, 6, 1),
+                            FechaNacimiento = new DateOnly(1995, 5, 30),
+                            Nombre = "Diego Fuentes",
+                            UnidadId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Activo = true,
+                            Correo = "carla.munoz@ejemplo.cl",
+                            Estamento = "Directivo",
+                            FechaIngreso = new DateOnly(2010, 4, 12),
+                            FechaNacimiento = new DateOnly(1980, 9, 8),
+                            Nombre = "Carla Muñoz",
+                            UnidadId = 5
+                        });
                 });
 
             modelBuilder.Entity("PoolActividades.Domain.Entities.HistorialEstado", b =>
@@ -222,6 +343,15 @@ namespace PoolActividades.Infrastructure.Migrations
                     b.ToTable("Pool", null, t =>
                         {
                             t.HasCheckConstraint("CK_Pool_Fechas", "[FechaCierre] > [FechaApertura]");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FechaApertura = new DateOnly(2026, 12, 21),
+                            FechaCierre = new DateOnly(2027, 1, 9),
+                            Nombre = "Talleres de verano 2027"
                         });
                 });
 
@@ -292,6 +422,24 @@ namespace PoolActividades.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Requisito", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descripcion = "Antigüedad mínima de 1 año",
+                            Operador = "MayorOIgual",
+                            Tipo = "Antiguedad",
+                            Valor = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descripcion = "No pertenecer a la unidad Biblioteca",
+                            Operador = "NoPertenece",
+                            Tipo = "Unidad",
+                            Valor = 1
+                        });
                 });
 
             modelBuilder.Entity("PoolActividades.Domain.Entities.Unidad", b =>
@@ -313,6 +461,38 @@ namespace PoolActividades.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Unidad", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activa = true,
+                            Nombre = "Biblioteca"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activa = true,
+                            Nombre = "Recursos Humanos"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activa = true,
+                            Nombre = "Informática"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activa = true,
+                            Nombre = "Atención de Público"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Activa = true,
+                            Nombre = "Finanzas"
+                        });
                 });
 
             modelBuilder.Entity("PoolActividades.Domain.Entities.Actividad", b =>

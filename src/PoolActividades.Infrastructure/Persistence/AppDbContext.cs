@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PoolActividades.Domain.Entities;
+using PoolActividades.Infrastructure.Persistence.Seed;
 
 namespace PoolActividades.Infrastructure.Persistence;
 
@@ -22,5 +23,7 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder) 
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+
+        SeedData.Aplicar(modelBuilder);
     }
 }
